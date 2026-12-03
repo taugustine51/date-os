@@ -1,0 +1,253 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-image: url("./assets/wallpaper.png");
+  background-size: cover;
+  background-position: center;
+  background-color: #f8c7d8;
+  color: #543445;
+
+  /* size stuff */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* animations */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+body * {
+  animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Respects reduce motion settings */
+@media (prefers-reduced-motion: reduce) {
+  body * {
+    animation: none;
+  }
+}
+
+.menu-bar{
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+
+  /* giving it that transparent fill */
+  color: rgba(255, 255, 255, 0.35);
+
+  /* that crisp edge stroke */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+
+  /* top highlight and soft drop shadow for depth */
+  text-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.8),
+    0 4px 12pz rgba(0, 0, 0, 0.15);
+
+  /* flexbox stuff */
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: clear
+
+}
+
+.desktop {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+
+.invitation-window{
+  width: 360px;
+  max-width: 90vw;
+  background-color: #FFEFD5;
+  border: 2px solid #000000;
+  border-radius: 15px;
+  box-shadow: 0 20px 32px rgba(84, 52, 69, 1);
+  overflow: hidden;
+}
+
+/* desktop button styling */
+.desktop-button{
+    font-size: 24px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.file-icon{
+  font-size: 100px;
+  line-height: 1;
+}
+
+.file-label{
+  font-size: 20px;
+  color: white;
+  margin-top: -10px
+}
+.desktop-button:hover {
+  transform: scale(1.05);
+}
+
+.lil-invite{
+  text-align: center;
+  font-weight: 100;
+  font-size: 20px;
+}
+
+.window-titlebar{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  background-color: lightgray;
+}
+
+.window-titlebar-text{
+  flex:1;
+}
+/*pre editing */
+/*flexbox three dots */
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50% ;
+  flex-shrink: 0;
+
+}
+
+.button-group{
+  flex-wrap: wrap;
+}
+.yes-button:hover {
+  transform: scale(1.05);
+}
+.yes-button:active {
+  transform: translateY(2px);
+}
+.dot.red{
+  background-color:#d36868;
+}
+
+.dot.yellow{
+  background-color:rgb(225, 188, 93);
+}
+
+.dot.green{
+  background-color:rgb(129, 192, 129);
+}
+
+
+.window-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+}
+
+.image-row{
+  display: flex;
+  flex-direction: row;
+}
+
+.image-row img {
+  width: 100px;
+  height: auto;
+}
+
+.confimration-text{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0px;
+}
+.confirmation-message,
+.invitation-question{
+  text-align: center;
+  text-wrap: balance; /* Evens out line lengths across multiple lines */
+  max-width: 18ch;    /* Optional: forces wrapping at a clean width */
+  margin: 0 auto;     /* Centers the title block itself */
+  line-height: 1.2;   /* Tighter spacing works best for multi-line titles */
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  /* giving it that transparent fill */
+  color: rgba(5, 5, 5, 0.35);
+
+  /* that crisp edge stroke */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+
+  /* top highlight and soft drop shadow for depth */
+  text-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.8),
+    0 4px 12pz rgba(0, 0, 0, 0.15);
+
+
+}
+
+.confirmation-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+}
+
+.image-ferris {
+  align-self: center;
+}
+.image-ferris img{
+  width: 100px;
+  height: auto;
+
+}
+.yes-button{
+
+    border-radius: 10px;
+    background-color: #ffb6c1;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    /* giving it that transparent fill */
+    color: rgba(5, 5, 5, 0.35);
+
+    /* that crisp edge stroke */
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+
+    /* top highlight and soft drop shadow for depth */
+    text-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.8),
+    0 4px 12pz rgba(0, 0, 0, 0.15);
+}
+
+
+
+
+/* reusuable hidden class */
+.hidden {
+  display: none;
+}
