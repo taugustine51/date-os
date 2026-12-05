@@ -68,8 +68,43 @@ body * {
   flex: 1;
   display: grid;
   place-items: center;
+  position: relative;
 }
 
+.desktop-widget {
+  position: absolute;
+  top: 80px;
+  left: 40px;
+
+  width: 220px;
+  padding: 14px;
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.desktop-widget:hover {
+  transform: scale(1.05);
+}
+
+.widget-body{
+  align-self: center;
+}
+.widget-art {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  image-rendering: pixelated;
+
+}
 
 .invitation-window{
   width: 360px;
