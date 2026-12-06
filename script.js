@@ -28,3 +28,22 @@ function acceptInvitation() {
   windowContent.classList.add("hidden");
   confirmationContent.classList.remove("hidden");
 }
+
+// Select the entire DateOS desktop
+const dateosScreen = document.querySelector(".dateos-screen");
+
+// Resize the desktop while maintaining its proportions
+function resizeDesktop() {
+  const scaleX = document.body.clientWidth / 1760;
+  const scaleY = document.body.clientHeight / 880;
+
+  const scale = Math.min(scaleX, scaleY);
+
+  dateosScreen.style.setProperty("--screen-scale", scale);
+}
+
+// Resize whenever the browser dimensions change
+window.addEventListener("resize", resizeDesktop);
+
+// Set the correct scale when the website first opens
+resizeDesktop();
