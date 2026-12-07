@@ -184,6 +184,20 @@ body {
   text-align: center;
   font-weight: 100;
   font-size: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+
+  /* giving it that transparent fill */
+  color: rgba(255, 255, 255, 0.35);
+
+  /* that crisp edge stroke */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+
+  /* top highlight and soft drop shadow for depth */
+  text-shadow:
+    0 -1px 1px rgba(255, 255, 255, 0.8),
+    0 4px 12pz rgba(0, 0, 0, 0.15);
 }
 
 .window-titlebar{
