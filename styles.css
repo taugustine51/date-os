@@ -119,7 +119,7 @@ body {
 
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   z-index: 1;
-  pointer-events: none;
+
 }
 
 .desktop-widget:hover {
