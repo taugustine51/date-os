@@ -35,6 +35,9 @@
         <summary>View</summary>
         <div class="menu">
           <button data-action="wallpaper">Switch wallpaper</button>
+          <button data-action="widget" aria-controls="hug-widget">Hide hug widget</button>
+          <hr>
+          <button data-action="restore" hidden>Restore window</button>
           <button data-action="zoom">Zoom window</button>
         </div>
       </details>
@@ -50,9 +53,9 @@
       <article class="window" aria-labelledby="window-title">
         <header class="titlebar">
           <div class="controls">
-            <button data-action="close" aria-label="Close window" title="Close"><span>×</span></button>
-            <button data-action="minimize" aria-label="Minimize window" title="Minimize"><span>−</span></button>
-            <button data-action="zoom" aria-label="Zoom window" title="Zoom" aria-pressed="false"><span>+</span></button>
+            <button data-action="close" aria-label="Close window" title="Close window (Esc)"><span>×</span></button>
+            <button data-action="minimize" aria-label="Minimize window" title="Minimize window"><span>−</span></button>
+            <button data-action="zoom" aria-label="Zoom window" title="Zoom window" aria-pressed="false"><span>+</span></button>
           </div>
           <h1 id="window-title">A little invitation</h1>
         </header>
@@ -110,8 +113,9 @@
         <section id="about" hidden>
           <img src="./assets/heart.svg" width="56" alt="">
           <h2 tabindex="-1">Date<em>OS</em></h2>
-          <p>A tiny desktop for a big question. Open the letter, check the calendar, or take a peek at the photo.</p>
-          <p>Your answer stays on this screen. No message is sent and nothing is booked.</p>
+          <p>Tap the panda and giraffe to give them a hug.</p>
+          <p class="art-credit">Pixel art drawn by Augustine Torres in Pixaki.</p>
+          <p>Your answer stays on this screen. Nothing is sent or booked.</p>
           <button class="secondary" data-view="mail">Back to the letter</button>
         </section>
       </article>
@@ -128,5 +132,14 @@
         <span class="photo-icon"><img class="pixel" src="./assets/hugging.png" alt=""></span>
       </button>
     </nav>
+
+    <button id="hug-widget" class="desktop-widget" data-action="hug" aria-label="Give a hug" title="Give a hug">
+      <img class="pixel widget-art" src="./assets/hugging.png" alt="">
+      <span class="widget-caption">
+        <img src="./assets/heart.svg" width="15" alt="">
+        <span id="hug-count">Give a hug</span>
+      </span>
+    </button>
+    <span class="sr-only" role="status" id="desktop-status"></span>
   </body>
 </html>

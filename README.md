@@ -2,6 +2,8 @@
 
 A date invitation disguised as a tiny desktop. Open the envelope, check the Santa Monica plans, and find the pixel-art photo tucked away in the dock.
 
+I drew the pixel art by hand in **Pixaki**, including the panda, giraffe, and Santa Monica Ferris wheel.
+
 **[Open the live demo](https://taugustine51.github.io/date-os/)** · HTML, CSS, and vanilla JavaScript
 
 <p align="center">
@@ -13,7 +15,10 @@ A date invitation disguised as a tiny desktop. Open the envelope, check the Sant
 
 - **Invitation** opens the letter. Choose **Maybe later** to put it away or **Yes, let’s go!** to see the confirmation.
 - **Calendar** and **Photo** open without losing your place in the letter.
-- **View** switches the wallpaper or zooms the window. Use **File → Start over** to replay the invitation.
+- **Hug widget** counts hugs when you tap the panda and giraffe. The counter resets when you reload the page.
+- **View** lets you switch the wallpaper or hide the widget. Use **File → Start over** to replay the invitation.
+
+The red button closes the window and leaves an envelope on the desktop. Yellow minimizes it. Click its dock icon or choose **View → Restore window** to pick up where you left off. Green toggles zoom, as does a double-click on the title bar.
 
 Your answer stays in the tab until you start over or reload. The page never sends an RSVP or makes a reservation.
 
