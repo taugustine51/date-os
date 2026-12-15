@@ -1,92 +1,132 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>A little invitation 💌</title>
-
-    <link rel="stylesheet" href="./styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff6ef">
+    <meta name="description" content="Open a little love letter on a tiny desktop. A playful, interactive invitation built with HTML, CSS, and JavaScript.">
+    <title>DateOS · A little invitation</title>
+    <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
     <script src="./script.js" defer></script>
   </head>
-
   <body>
-    <div class="dateos-screen">
-      <header class="menu-bar">
-        <div class="menu-left">
-          <h2>
-          ˚♡˚ DateOS File Love
-          </h2>
+    <picture class="wallpaper" aria-hidden="true">
+      <source media="(max-width: 800px)" srcset="./assets/wallpaper-small.webp">
+      <img src="./assets/wallpaper.webp" alt="" fetchpriority="high">
+    </picture>
+
+    <header class="bar">
+      <button class="brand" data-view="about" aria-label="About DateOS">
+        <img src="./assets/heart.svg" alt="" width="22" height="20">DateOS
+      </button>
+      <details>
+        <summary>File</summary>
+        <div class="menu">
+          <button data-view="mail">Open invitation</button>
+          <button data-view="plan">View date plans</button>
+          <button data-view="photo">Open photo</button>
+          <hr>
+          <button data-action="restart">Start over</button>
+          <button data-action="close">Close window <kbd>Esc</kbd></button>
         </div>
-        <div class="menu-right">
-          <h2>
-            Dec 4 ˚♡˚
-          </h2>
+      </details>
+      <details>
+        <summary>View</summary>
+        <div class="menu">
+          <button data-action="wallpaper">Switch wallpaper</button>
+          <button data-action="zoom">Zoom window</button>
         </div>
-      </header>
+      </details>
+      <time id="clock" aria-label="Local time"></time>
+    </header>
 
+    <main>
+      <button class="shortcut" data-view="mail" hidden>
+        <img src="./assets/letter.svg" width="90" alt="">
+        <span>Open me!</span>
+      </button>
 
-      <main class="desktop">
-          <aside class="desktop-widget">
-            <div class="widget-body">
-              <img src="./assets/hugging.png" alt ="" class="widget-art" />
-            </div>
-          </aside>
-          <button type="button" class="desktop-button">
-                  <span class="file-icon">💌</span>
-                  <span class="file-label">Open me!</span>
-          </button>
-          <section class="invitation-window hidden">
-            <div class="window-titlebar">
+      <article class="window" aria-labelledby="window-title">
+        <header class="titlebar">
+          <div class="controls">
+            <button data-action="close" aria-label="Close window" title="Close"><span>×</span></button>
+            <button data-action="minimize" aria-label="Minimize window" title="Minimize"><span>−</span></button>
+            <button data-action="zoom" aria-label="Zoom window" title="Zoom" aria-pressed="false"><span>+</span></button>
+          </div>
+          <h1 id="window-title">A little invitation</h1>
+        </header>
 
+        <section id="letter">
+          <div class="letter-art" aria-hidden="true">
+            <img class="pixel panda" src="./assets/invitation-window-panda.png" alt="">
+            <img class="envelope" src="./assets/letter.svg" alt="">
+            <img class="heart left" src="./assets/heart.svg" alt="">
+            <img class="heart right" src="./assets/heart.svg" alt="">
+            <span class="star left">✦</span><span class="star right">✦</span>
+          </div>
+          <h2 tabindex="-1">You’ve got <em>mail!</em></h2>
+          <button class="primary" data-view="invite">Open invitation <span aria-hidden="true">→</span></button>
+          <noscript>Turn on JavaScript to open this invitation.</noscript>
+        </section>
 
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+        <section id="invite" hidden>
+          <div class="friends" aria-hidden="true">
+            <img class="pixel" src="./assets/invitation-window-panda.png" alt="">
+            <img src="./assets/heart.svg" width="26" alt="">
+            <img class="pixel" src="./assets/giraffe.png" alt="">
+          </div>
+          <h2 tabindex="-1">Will you go on a <em>date</em> with me?</h2>
+          <p class="details"></p>
+          <div class="choices">
+            <button class="secondary" data-action="close">Maybe later</button>
+            <button class="primary" data-view="yes">Yes, let’s go!</button>
+          </div>
+        </section>
 
-              <div class="window-titlebar-text">
-                <h2 class="lil-invite">
-                  a lil invite for a cutie
-                </h2>
-              </div>
-            </div>
+        <section id="yes" hidden>
+          <img class="pixel hug" src="./assets/hugging.png" alt="A panda and a giraffe hugging">
+          <h2 tabindex="-1">It’s a <em>date!</em></h2>
+          <p class="details"></p>
+          <button class="primary" data-view="plan">See the plan <span aria-hidden="true">→</span></button>
+        </section>
 
-            <div class="window-content">
-              <img src="./assets/invitation-window-panda.png">
-              <h2 class="invitation-question">
-                Would you like to go on a date with me on December 5th?
-              </h2>
-              <div class="button-group">
-                <button type="button" class="yes-button">
-                  Heck Yeah
-                </button>
-                <button type="button" class="yes-button">
-                  Frick Yeah
-                </button>
-              </div>
-            </div>
-            <div class="confirmation-content hidden">
-              <div class="image-row">
-                <img src="./assets/invitation-window-panda.png">
-                <img src="./assets/giraffee.png">
-              </div>
+        <section id="plan" hidden>
+          <img class="pixel wheel" src="./assets/ferris-wheel.png" alt="A pink Ferris wheel by the ocean">
+          <h2 tabindex="-1" id="location"></h2>
+          <p id="plan-date"></p>
+          <button class="secondary" data-view="mail">Back to the letter</button>
+        </section>
 
+        <section id="photo" hidden>
+          <figure>
+            <img class="pixel" src="./assets/hugging.png" alt="A little giraffe giving a panda a hug">
+            <figcaption>You &amp; me <img src="./assets/heart.svg" width="17" alt=""></figcaption>
+          </figure>
+          <h2 tabindex="-1" class="sr-only">You and me</h2>
+          <button class="secondary" data-view="mail">Back to the letter</button>
+        </section>
 
+        <section id="about" hidden>
+          <img src="./assets/heart.svg" width="56" alt="">
+          <h2 tabindex="-1">Date<em>OS</em></h2>
+          <p>A tiny desktop for a big question. Open the letter, check the calendar, or take a peek at the photo.</p>
+          <p>Your answer stays on this screen. No message is sent and nothing is booked.</p>
+          <button class="secondary" data-view="mail">Back to the letter</button>
+        </section>
+      </article>
+    </main>
 
-              <div class="confimration-text">
-                <div class="image-ferris">
-                  <img src="./assets/ferris-wheel.png">
-                </div>
-
-                <h2 class="confirmation-message">
-                  Booked for a Santa Monica Date with Augustine Torres December 5th!
-                </h2>
-              </div>
-            </div>
-          </section>
-
-
-      </main>
-      </div>
-    </body>
-  </html>
+    <nav class="dock" aria-label="Desktop apps">
+      <button data-view="mail" aria-label="Invitation" aria-current="true">
+        <span class="mail-icon"><img src="./assets/letter.svg" alt=""></span>
+      </button>
+      <button data-view="plan" aria-label="Calendar">
+        <span class="calendar-icon" aria-hidden="true"><b id="month"></b><strong id="day"></strong></span>
+      </button>
+      <button data-view="photo" aria-label="Photo">
+        <span class="photo-icon"><img class="pixel" src="./assets/hugging.png" alt=""></span>
+      </button>
+    </nav>
+  </body>
+</html>
