@@ -18,6 +18,7 @@ img { display: block; }
 .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 
 body {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
@@ -141,6 +142,7 @@ main {
 
 .titlebar {
   position: relative;
+  user-select: none;
   justify-content: center;
   min-height: 46px;
   background: linear-gradient(#fffaf7, #fae9e4);
@@ -164,6 +166,13 @@ h1 { font-size: .875rem; font-weight: 620; }
 .controls button:nth-child(2) span { background: #ffbf46; }
 .controls button:nth-child(3) span { background: #57ca79; }
 .controls:hover span, .controls:focus-within span { color: #401325; }
+.controls button:active span { filter: brightness(.85); }
+.brand.minimized { text-decoration: underline; text-underline-offset: 5px; }
+.dock button.minimized::after {
+  background: var(--berry);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.art-credit { font-size: .9rem; font-weight: 600; color: var(--berry); }
 
 section {
   display: flex;
@@ -326,12 +335,97 @@ figcaption img { display: inline; }
   opacity: 0;
 }
 
+/* The original hug widget sits outside the window and dock layout. */
+.desktop-widget {
+  position: absolute;
+  bottom: max(3.5vh, env(safe-area-inset-bottom));
+  left: 3vw;
+  width: clamp(116px, 10vw, 162px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 11px;
+  border: 1px solid #ffffffa6;
+  border-radius: 25px;
+  background: linear-gradient(155deg, #fff6e79c, #ffe5e357);
+  box-shadow: 0 8px 28px #40192629, inset 0 1px 1px #fff9;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  user-select: none;
+}
+
+.widget-art { width: 116%; margin: -12% 0 -18%; pointer-events: none; }
+.widget-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  background: #fffaf3eb;
+  border-radius: 20px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.hug-heart {
+  position: absolute;
+  left: calc(50% - 10px);
+  top: 24%;
+  width: 20px;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+@media (min-width: 921px) and (min-height: 501px) {
+  .window.large section { min-height: min(530px, 100svh - 252px); }
+  .window.large h2 { font-size: clamp(2.45rem, 4vw, 3.25rem); }
+  .window.large .letter-art { width: min(300px, 32vh); }
+}
+
+/* Keep a small, tappable hug button beside the dock on narrow screens. */
+@media (max-width: 920px), (max-height: 500px) {
+  .desktop-widget {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 9px);
+    left: clamp(7px, 50vw - 177px, 28px);
+    width: clamp(46px, 14vw, 56px);
+    aspect-ratio: 1;
+    padding: 0;
+    justify-content: center;
+    border-radius: 16px;
+  }
+  .widget-art { position: absolute; width: 132%; margin: 0; }
+  .widget-caption {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    padding: 4px;
+    gap: 0;
+    min-width: 21px;
+    min-height: 21px;
+    font-size: .72rem;
+    justify-content: center;
+    box-shadow: 0 1px 4px #40192630;
+  }
+  .widget-caption img { width: 13px; }
+  #hug-count { display: none; }
+  .widget-caption[data-count] img { display: none; }
+  .widget-caption::after { content: attr(data-count); }
+}
+
+@media (max-width: 920px) and (max-height: 700px) {
+  .desktop-widget { bottom: 18px; }
+}
+
 @media (hover: hover) {
+  .desktop-widget:hover { background-color: #fff3; }
   .dock button:hover::before, .dock button:focus-visible::before { opacity: 1; }
   .dock button:hover span, .shortcut:hover img { transform: translateY(-4px) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .desktop-widget { transition: transform .18s ease; }
+  .desktop-widget:hover { transform: translateY(-3px); }
+  .desktop-widget:active { transform: scale(.96); }
   section { animation: arrive .25s ease-out; }
   .heart { animation: float 2.7s ease-in-out infinite alternate; }
   .heart.right { animation-delay: -1.8s; }
@@ -383,7 +477,7 @@ figcaption img { display: inline; }
   .controls button { width: 28px; height: 40px; }
   .controls span { width: 16px; height: 16px; line-height: 14px; color: var(--ink); }
   .window.large { width: calc(100% + 24px); max-width: none; }
-  .window.large section { min-height: 385px; }
+  .window.large section { min-height: min(385px, 100svh - 210px); }
   .bar time { font-size: 0; }
   .bar time::after { content: attr(data-time); font-size: .82rem; }
   h2 { font-size: clamp(1.8rem, 8.4vw, 2.2rem); }
@@ -398,6 +492,8 @@ figcaption img { display: inline; }
   .letter-art { width: 148px; margin-bottom: 12px; }
   section { min-height: 286px; padding-block: 20px; }
   .friends .pixel { width: 85px; }
+  #about > img { display: none; }
+  #about p { margin-top: 8px; font-size: .9rem; }
   section > button, .choices { margin-top: 16px; }
 }
 
@@ -408,11 +504,12 @@ figcaption img { display: inline; }
   .wallpaper img { height: 100%; width: 135%; object-position: 83% 22%; mask-image: none; }
   main { place-items: center end; padding: 8px 14px; }
   .window { width: clamp(308px, 43vw, 380px); }
-  .window.large { width: min(480px, 100%); margin: 0; }
+  .window.large { width: min(480px, 100% - 126px); margin: 0; }
   .titlebar { min-height: 36px; }
   section { min-height: 230px; padding: 14px; }
   h2 { font-size: 1.65rem; }
   p { font-size: .9rem; margin-top: 8px; }
+  #about p { font-size: .85rem; line-height: 1.28; margin-top: 6px; }
   .letter-art { width: 123px; margin-bottom: 9px; }
   .friends .pixel { width: 69px; }
   .friends img:nth-child(2) { width: 18px; margin-top: -20px; }
@@ -420,11 +517,11 @@ figcaption img { display: inline; }
   .wheel { width: 86px; margin-bottom: 10px; }
   figure { width: 130px; padding: 6px; }
   figcaption { font-size: 16px; margin-top: 4px; }
-  #about > img { display: none; }
   section > button, .choices { margin-top: 12px; }
   .dock { align-self: center; flex-direction: column; padding: 12px; margin: 0 12px 0 0; }
   .dock button[aria-current]::after { left: auto; right: -9px; bottom: calc(50% - 2.5px); }
   .dock button::before { left: auto; right: calc(100% + 14px); bottom: 20%; transform: none; }
+  .desktop-widget { left: 12px; bottom: 12px; }
 }
 
 @media (min-width: 550px) and (max-height: 350px) {
