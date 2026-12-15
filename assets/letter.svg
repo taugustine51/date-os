@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 140" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff9ee"/>
+      <stop offset="1" stop-color="#ffe9db"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#fffafa"/>
+      <stop offset="1" stop-color="#ffd6d3"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round">
+    <rect x="3" y="4" width="186" height="133" rx="13" fill="#f9b5b6" stroke="#b4656b" stroke-width="4"/>
+    <rect x="3" y="2" width="186" height="131" rx="13" fill="url(#fold)" stroke="#b4656b" stroke-width="3"/>
+    <path d="m6 128 81-65q9-8 18 0l81 65q-3 5-11 5H17q-8 0-11-5Z" fill="url(#paper)" stroke="#d78a8a" stroke-width="2.5"/>
+    <path d="m5 15 80 72q11 9 22 0l80-72-2-4H7Z" fill="#b24956" opacity=".18"/>
+    <path d="M5 8q3-6 12-6h158q9 0 12 6l-80 73q-11 9-22 0Z" fill="url(#paper)" stroke="#c27677" stroke-width="3"/>
+    <path d="m13 9 75 66q8 8 16 0l75-66" stroke="#f0aaac" stroke-dasharray="5 4" stroke-width="2"/>
+    <path d="M96 108c-7-5-30-20-30-36 0-17 20-23 30-10 10-13 30-7 30 10 0 16-23 31-30 36Z" fill="#b63d50" opacity=".2"/>
+    <path d="M96 103c-7-5-30-20-30-36 0-17 20-23 30-10 10-13 30-7 30 10 0 16-23 31-30 36Z" fill="#f95b7b" stroke="#b33253" stroke-width="3.5"/>
+    <path d="M74 67c0-6 4-10 10-10" stroke="#ffbdbd" stroke-linecap="round" stroke-width="5"/>
+  </g>
+</svg>

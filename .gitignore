@@ -1,25 +1,6 @@
-# Environment variables
-.env
-.env.*
-
-# Operating system files
 .DS_Store
 Thumbs.db
-
-# Editor settings
 .vscode/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+.env
+.env.*
 pets-1795882781545.json
