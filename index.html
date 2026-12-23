@@ -1,145 +1,150 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fff6ef">
-    <meta name="description" content="Open a little love letter on a tiny desktop. A playful, interactive invitation built with HTML, CSS, and JavaScript.">
-    <title>DateOS · A little invitation</title>
-    <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./script.js" defer></script>
-  </head>
-  <body>
-    <picture class="wallpaper" aria-hidden="true">
-      <source media="(max-width: 800px)" srcset="./assets/wallpaper-small.webp">
-      <img src="./assets/wallpaper.webp" alt="" fetchpriority="high">
-    </picture>
 
-    <header class="bar">
-      <button class="brand" data-view="about" aria-label="About DateOS">
-        <img src="./assets/heart.svg" alt="" width="22" height="20">DateOS
-      </button>
-      <details>
-        <summary>File</summary>
-        <div class="menu">
-          <button data-view="mail">Open invitation</button>
-          <button data-view="plan">View date plans</button>
-          <button data-view="photo">Open photo</button>
-          <hr>
-          <button data-action="restart">Start over</button>
-          <button data-action="close">Close window <kbd>Esc</kbd></button>
-        </div>
-      </details>
-      <details>
-        <summary>View</summary>
-        <div class="menu">
-          <button data-action="wallpaper">Switch wallpaper</button>
-          <button data-action="widget" aria-controls="hug-widget">Hide hug widget</button>
-          <hr>
-          <button data-action="restore" hidden>Restore window</button>
-          <button data-action="zoom">Zoom window</button>
-        </div>
-      </details>
-      <time id="clock" aria-label="Local time"></time>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6ef">
+  <meta name="description"
+    content="Open a little love letter on a tiny desktop. A playful, interactive invitation built with HTML, CSS, and JavaScript.">
+  <title>DateOS · A little invitation</title>
+  <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
 
-    <main>
-      <button class="shortcut" data-view="mail" hidden>
-        <img src="./assets/letter.svg" width="90" alt="">
-        <span>Open me!</span>
-      </button>
+<body>
+  <picture class="wallpaper" aria-hidden="true">
+    <source media="(max-width: 800px)" srcset="./assets/wallpaper-small.webp">
+    <img src="./assets/wallpaper.webp" alt="" fetchpriority="high">
+  </picture>
 
-      <article class="window" aria-labelledby="window-title">
-        <header class="titlebar">
-          <div class="controls">
-            <button data-action="close" aria-label="Close window" title="Close window (Esc)"><span>×</span></button>
-            <button data-action="minimize" aria-label="Minimize window" title="Minimize window"><span>−</span></button>
-            <button data-action="zoom" aria-label="Zoom window" title="Zoom window" aria-pressed="false"><span>+</span></button>
-          </div>
-          <h1 id="window-title">A little invitation!</h1>
-        </header>
-
-        <section id="letter">
-          <div class="letter-art" aria-hidden="true">
-            <img class="pixel panda" src="./assets/invitation-window-panda.png" alt="">
-            <img class="envelope" src="./assets/letter.svg" alt="">
-            <img class="heart left" src="./assets/heart.svg" alt="">
-            <img class="heart right" src="./assets/heart.svg" alt="">
-            <span class="star left">✦</span><span class="star right">✦</span>
-          </div>
-          <h2 tabindex="-1">You’ve got <em>mail!</em></h2>
-          <button class="primary" data-view="invite">Open invitation <span aria-hidden="true">→</span></button>
-          <noscript>Turn on JavaScript to open this invitation.</noscript>
-        </section>
-
-        <section id="invite" hidden>
-          <div class="friends" aria-hidden="true">
-            <img class="pixel" src="./assets/invitation-window-panda.png" alt="">
-            <img src="./assets/heart.svg" width="26" alt="">
-            <img class="pixel" src="./assets/giraffe.png" alt="">
-          </div>
-          <h2 tabindex="-1">Will you go on a <em>date</em> with me?</h2>
-          <p class="details"></p>
-          <div class="choices">
-            <button class="secondary" data-action="close">Maybe later</button>
-            <button class="primary" data-view="yes">Yes, let’s go!</button>
-          </div>
-        </section>
-
-        <section id="yes" hidden>
-          <img class="pixel hug" src="./assets/hugging.png" alt="A panda and a giraffe hugging">
-          <h2 tabindex="-1">It’s a <em>date!</em></h2>
-          <p class="details"></p>
-          <button class="primary" data-view="plan">See the plan <span aria-hidden="true">→</span></button>
-        </section>
-
-        <section id="plan" hidden>
-          <img class="pixel wheel" src="./assets/ferris-wheel.png" alt="A pink Ferris wheel by the ocean">
-          <h2 tabindex="-1" id="location"></h2>
-          <p id="plan-date"></p>
-          <button class="secondary" data-view="mail">Back to the letter</button>
-        </section>
-
-        <section id="photo" hidden>
-          <figure>
-            <img class="pixel" src="./assets/hugging.png" alt="A little giraffe giving a panda a hug">
-            <figcaption>You &amp; me <img src="./assets/heart.svg" width="17" alt=""></figcaption>
-          </figure>
-          <h2 tabindex="-1" class="sr-only">You and me</h2>
-          <button class="secondary" data-view="mail">Back to the letter</button>
-        </section>
-
-        <section id="about" hidden>
-          <img src="./assets/heart.svg" width="56" alt="">
-          <h2 tabindex="-1">Date<em>OS</em></h2>
-          <p>Tap the panda and giraffe to give them a hug.</p>
-          <p class="art-credit">Pixel art drawn by Augustine Torres in Pixaki.</p>
-          <p>Your answer stays on this screen. Nothing is sent or booked.</p>
-          <button class="secondary" data-view="mail">Back to the letter</button>
-        </section>
-      </article>
-    </main>
-
-    <nav class="dock" aria-label="Desktop apps">
-      <button data-view="mail" aria-label="Invitation" aria-current="true">
-        <span class="mail-icon"><img src="./assets/letter.svg" alt=""></span>
-      </button>
-      <button data-view="plan" aria-label="Calendar">
-        <span class="calendar-icon" aria-hidden="true"><b id="month"></b><strong id="day"></strong></span>
-      </button>
-      <button data-view="photo" aria-label="Photo">
-        <span class="photo-icon"><img class="pixel" src="./assets/hugging.png" alt=""></span>
-      </button>
-    </nav>
-
-    <button id="hug-widget" class="desktop-widget" data-action="hug" aria-label="Give a hug" title="Give a hug">
-      <img class="pixel widget-art" src="./assets/hugging.png" alt="">
-      <span class="widget-caption">
-        <img src="./assets/heart.svg" width="15" alt="">
-        <span id="hug-count">Give a hug</span>
-      </span>
+  <header class="bar">
+    <button class="brand" data-view="about" aria-label="About DateOS">
+      <img src="./assets/heart.svg" alt="" width="22" height="20">DateOS
     </button>
-    <span class="sr-only" role="status" id="desktop-status"></span>
-  </body>
+    <details>
+      <summary>File</summary>
+      <div class="menu">
+        <button data-view="mail">Open invitation</button>
+        <button data-view="plan">View date plans</button>
+        <button data-view="photo">Open photo</button>
+        <hr>
+        <button data-action="restart">Start over</button>
+        <button data-action="close">Close window <kbd>Esc</kbd></button>
+      </div>
+    </details>
+    <details>
+      <summary>View</summary>
+      <div class="menu">
+        <button data-action="wallpaper">Switch wallpaper</button>
+        <button data-action="widget" aria-controls="hug-widget">Hide hug widget</button>
+        <hr>
+        <button data-action="restore" hidden>Restore window</button>
+        <button data-action="zoom">Zoom window</button>
+      </div>
+    </details>
+    <time id="clock" aria-label="Local time"></time>
+  </header>
+
+  <main>
+    <button class="shortcut" data-view="mail" hidden>
+      <img src="./assets/letter.svg" width="90" alt="">
+      <span>Open me!</span>
+    </button>
+
+    <article class="window" aria-labelledby="window-title">
+      <header class="titlebar">
+        <div class="controls">
+          <button data-action="close" aria-label="Close window" title="Close window (Esc)"><span>×</span></button>
+          <button data-action="minimize" aria-label="Minimize window" title="Minimize window"><span>−</span></button>
+          <button data-action="zoom" aria-label="Zoom window" title="Zoom window"
+            aria-pressed="false"><span>+</span></button>
+        </div>
+        <h1 id="window-title">A little invitation</h1>
+      </header>
+
+      <section id="letter">
+        <div class="letter-art" aria-hidden="true">
+          <img class="pixel panda" src="./assets/invitation-window-panda.png" alt="">
+          <img class="envelope" src="./assets/letter.svg" alt="">
+          <img class="heart left" src="./assets/heart.svg" alt="">
+          <img class="heart right" src="./assets/heart.svg" alt="">
+          <span class="star left">✦</span><span class="star right">✦</span>
+        </div>
+        <h2 tabindex="-1">You’ve got <em>mail!</em></h2>
+        <button class="primary" data-view="invite">Open invitation <span aria-hidden="true">→</span></button>
+        <noscript>Turn on JavaScript to open this invitation.</noscript>
+      </section>
+
+      <section id="invite" hidden>
+        <div class="friends" aria-hidden="true">
+          <img class="pixel" src="./assets/invitation-window-panda.png" alt="">
+          <img src="./assets/heart.svg" width="26" alt="">
+          <img class="pixel" src="./assets/giraffe.png" alt="">
+        </div>
+        <h2 tabindex="-1">Will you go on a <em>date</em> with me?</h2>
+        <p class="details"></p>
+        <div class="choices">
+          <button class="secondary" data-action="close">Maybe later</button>
+          <button class="primary" data-view="yes">Yes, let’s go!</button>
+        </div>
+      </section>
+
+      <section id="yes" hidden>
+        <img class="pixel hug" src="./assets/hugging.png" alt="A panda and a giraffe hugging">
+        <h2 tabindex="-1">It’s a <em>date!</em></h2>
+        <p class="details"></p>
+        <button class="primary" data-view="plan">See the plan <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="plan" hidden>
+        <img class="pixel wheel" src="./assets/ferris-wheel.png" alt="A pink Ferris wheel by the ocean">
+        <h2 tabindex="-1" id="location"></h2>
+        <p id="plan-date"></p>
+        <button class="secondary" data-view="mail">Back to the letter</button>
+      </section>
+
+      <section id="photo" hidden>
+        <figure>
+          <img class="pixel" src="./assets/hugging.png" alt="A little giraffe giving a panda a hug">
+          <figcaption>You &amp; me <img src="./assets/heart.svg" width="17" alt=""></figcaption>
+        </figure>
+        <h2 tabindex="-1" class="sr-only">You and me</h2>
+        <button class="secondary" data-view="mail">Back to the letter</button>
+      </section>
+
+      <section id="about" hidden>
+        <img src="./assets/heart.svg" width="56" alt="">
+        <h2 tabindex="-1">Date<em>OS</em></h2>
+        <p>Tap the panda and giraffe to give them a hug.</p>
+        <p class="art-credit">Pixel art drawn by Augustine Torres in Pixaki.</p>
+        <p>Your answer stays on this screen. Nothing is sent or booked.</p>
+        <button class="secondary" data-view="mail">Back to the letter</button>
+      </section>
+    </article>
+  </main>
+
+  <nav class="dock" aria-label="Desktop apps">
+    <button data-view="mail" aria-label="Invitation" aria-current="true">
+      <span class="mail-icon"><img src="./assets/letter.svg" alt=""></span>
+    </button>
+    <button data-view="plan" aria-label="Calendar">
+      <span class="calendar-icon" aria-hidden="true"><b id="month"></b><strong id="day"></strong></span>
+    </button>
+    <button data-view="photo" aria-label="Photo">
+      <span class="photo-icon"><img class="pixel" src="./assets/hugging.png" alt=""></span>
+    </button>
+  </nav>
+
+  <button id="hug-widget" class="desktop-widget" data-action="hug" aria-label="Give a hug" title="Give a hug">
+    <img class="pixel widget-art" src="./assets/hugging.png" alt="">
+    <span class="widget-caption">
+      <img src="./assets/heart.svg" width="15" alt="">
+      <span id="hug-count">Give a hug</span>
+    </span>
+  </button>
+  <span class="sr-only" role="status" id="desktop-status"></span>
+</body>
+
 </html>
